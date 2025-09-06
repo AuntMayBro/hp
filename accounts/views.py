@@ -20,9 +20,9 @@ class SignupView(FormView):
         user = self.request.user
         if user.is_authenticated:
             if user.user_type == 'Patient':
-                return reverse_lazy('patient_dashboard')
+                return reverse_lazy('accounts:patient_dashboard')
             elif user.user_type == 'Doctor':
-                return reverse_lazy('doctor_dashboard')
+                return reverse_lazy('accounts:doctor_dashboard')
         return reverse_lazy('login')
 
 class CustomLoginView(LoginView):
@@ -32,9 +32,9 @@ class CustomLoginView(LoginView):
         user = self.request.user
         if user.is_authenticated:
             if user.user_type == 'Patient':
-                return reverse_lazy('patient_dashboard')
+                return reverse_lazy('accounts:patient_dashboard')
             elif user.user_type == 'Doctor':
-                return reverse_lazy('doctor_dashboard')
+                return reverse_lazy('accounts:doctor_dashboard')
         return reverse_lazy('login')
 
 class PatientDashboardView(LoginRequiredMixin, TemplateView):
@@ -55,4 +55,4 @@ class DoctorDashboardView(LoginRequiredMixin, TemplateView):
 
 def user_logout(request):
     logout(request)
-    return redirect('login')
+    return redirect('accounts:login')

@@ -1,4 +1,4 @@
-{% extends 'accounts/base.html' %}
+{% extends 'base.html' %}
 
 {% block title %}Login{% endblock %}
 
@@ -41,7 +41,7 @@
         </div>
     </form>
      <p class="text-center mt-3">
-        Don't have an account? <a href="{% url 'signup' %}">Sign up</a>
+        Don't have an account? <a href="{% url 'accounts:signup' %}">Sign up</a>
     </p>
 </div>
 {% endblock %}

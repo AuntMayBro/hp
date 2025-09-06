@@ -38,15 +38,30 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     {% if user.is_authenticated %}
+                        {% if user.user_type == 'Doctor' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'accounts:doctor_dashboard' %}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'blog:doctor_blog_list' %}">My Posts</a>
+                            </li>
+                        {% elif user.user_type == 'Patient' %}
+                             <li class="nav-item">
+                                <a class="nav-link" href="{% url 'accounts:patient_dashboard' %}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'blog:patient_blog_list' %}">Blog</a>
+                            </li>
+                        {% endif %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                            <a class="nav-link" href="{% url 'accounts:logout' %}">Logout</a>
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'login' %}">Login</a>
+                            <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
+                            <a class="nav-link" href="{% url 'accounts:signup' %}">Sign Up</a>
                         </li>
                     {% endif %}
                 </ul>

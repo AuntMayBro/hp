@@ -2,6 +2,8 @@ from django.urls import path
 from django.views.generic import RedirectView
 from .views import SignupView, CustomLoginView, PatientDashboardView, DoctorDashboardView, user_logout
 
+app_name = 'accounts'
+
 urlpatterns = [
     path('', RedirectView.as_view(pattern_name='login', permanent=False)),
     path('signup/', SignupView.as_view(), name='signup'),

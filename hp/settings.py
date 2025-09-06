@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # created apps 
     'accounts',
+    'blog',
 ]
 
 MIDDLEWARE = [
